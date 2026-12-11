@@ -1,0 +1,38 @@
+# Links shown on /bio (the page linked from Instagram).
+# Reorder, add, or remove entries here; no HTML needed.
+# Thumbnails live in each project's image folder as <name>-bio.jpg and display at 4:3
+# (about 360x270 is plenty).
+# Links can be a page on this site (/chair-01/) or a full URL.
+# The tagline is the homepage one: hero-subtitle in _data/settings.yml.
+
+social:
+  - { name: "Instagram", icon: "ti-instagram", link: "https://www.instagram.com/josiah_the_furth" }
+  - { name: "YouTube", icon: "ti-youtube", link: "https://www.youtube.com/@josiahherfurth" }
+  - { name: "LinkedIn", icon: "ti-linkedin", link: "https://www.linkedin.com/in/josiah-herfurth" }
+  - { name: "Email", icon: "ti-email", link: "mailto:josiahherfurth@gmail.com" }
+
+links:
+  - title: Masterworks of Horror
+    note: Game · 2026
+    image: assets/images/masterworks/masterworks-bio.jpg
+    link: /masterworks/
+  - title: Lost Boys
+    note: Short film · 2026
+    image: assets/images/lost-boys/lost-boys-bio.jpg
+    link: /lost-boys/
+  - title: Cat in a Horror Game
+    note: Game · 2025
+    image: assets/images/cat-game/cat-in-a-horror-game-bio.jpg
+    link: /cat-in-a-horror-game/
+  - title: The Daydreamer
+    note: Short film · 2023
+    image: assets/images/daydreamer/daydreamer-bio.jpg
+    link: /daydreamer/
+  - title: Chair 01
+    note: Furniture · 2024
+    image: assets/images/chair-01/chair-01-bio.jpg
+    link: /chair-01/
+  - title: Robodog
+    note: Game · 2024
+    image: assets/images/robodog/robodog-bio.jpg
+    link: /robodog/

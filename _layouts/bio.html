@@ -1,0 +1,74 @@
+---
+layout: compress
+---
+{% assign bio = site.data.bio %}
+{% assign tagline = site.data.settings.hero.hero-subtitle %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.title }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="{{ site.data.settings.title }}, {{ tagline }}">
+  <meta name="theme-color" content="#222222">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ site.data.settings.title }}, {{ tagline }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/images/bio/headshot.jpg' | absolute_url }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Joan&family=Jost:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/plugins/themify-icons/themify-icons.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/scss/bio.css' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/images/favicon.png' | relative_url }}" type="image/png">
+
+  {% if site.data.settings.google-analytics %}
+    {% include google-analytics.html %}
+  {% endif %}
+</head>
+
+<body>
+  <main class="bio">
+    <header class="bio-header">
+      <picture>
+        <source media="(min-width: 600px)" srcset="{{ '/assets/images/bio/headshot-wide.jpg' | relative_url }}">
+        <img class="bio-portrait" src="{{ '/assets/images/bio/headshot.jpg' | relative_url }}" alt="" width="1200" height="1100" fetchpriority="high">
+      </picture>
+      <div class="bio-intro">
+        <h1>{{ site.data.settings.title }}</h1>
+        <p>{{ tagline }}</p>
+      </div>
+    </header>
+
+    <div class="bio-content">
+      <nav class="bio-social" aria-label="Social and contact">
+        {% for item in bio.social %}
+        <a href="{{ item.link }}" aria-label="{{ item.name }}"><i class="{{ item.icon }}" aria-hidden="true"></i></a>
+        {% endfor %}
+      </nav>
+
+      <a class="btn btn-primary bio-portfolio" href="{{ '/' | relative_url }}">View Full Website</a>
+
+      <ul class="bio-links">
+        {% for item in bio.links %}
+        <li>
+          <a href="{% if item.link contains '://' %}{{ item.link }}{% else %}{{ item.link | relative_url }}{% endif %}">
+            <img src="{{ item.image | relative_url }}" alt="" width="112" height="84">
+            <span class="bio-link-text">
+              <span class="bio-link-title">{{ item.title }}</span>
+              <span class="bio-link-note">{{ item.note }}</span>
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </main>
+</body>
+
+</html>

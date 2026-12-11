@@ -1,0 +1,213 @@
+---
+---
+
+// Standalone styles for /bio. Kept separate from style.scss so the page stays
+// light on mobile data: no Bootstrap, no jQuery.
+
+@import 'variables';
+@import 'buttons';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: $text-color-dark; // same as .bg-dark
+  color: $white;
+  font-family: $primary-font;
+  font-size: 17px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 3px solid $text-color-bright;
+    outline-offset: 3px;
+  }
+}
+
+.bio-content {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 20px calc(28px + env(safe-area-inset-bottom));
+}
+
+// Photo fills the top of the screen edge to edge, with the name over its lower part.
+.bio-header {
+  position: relative;
+  height: 48vh;
+  height: 48svh;
+  min-height: 310px;
+  max-height: 440px;
+  overflow: hidden;
+  background: $text-color-dark;
+
+  // Same fade as the portfolio cards (.hover-overlay in _homepage.scss).
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 20%, rgba($black, .9) 100%);
+  }
+}
+
+.bio-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+
+// Matches the portfolio card text (.hover-title and .hover-role), with a larger
+// name and the tagline in Joan, like the homepage hero.
+.bio-intro {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1;
+  color: $white;
+
+  h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: rgba($white, .8);
+    font-family: $secondary-font;
+    font-size: 18px;
+    font-weight: 400; // Joan only comes in regular
+    line-height: 1.2;
+    text-wrap: balance;
+
+    // The homepage tagline starts lowercase because it continues a sentence.
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+}
+
+.bio-social {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 48px;
+    color: $white;
+    font-size: 1.5rem; // same as .footer-social-icon
+    transition: color .2s ease;
+
+    &:active {
+      color: $text-color-bright;
+    }
+  }
+}
+
+// Look comes from the shared .btn .btn-primary; this only sizes it for the page.
+.bio-portfolio {
+  display: block;
+  padding: 14px 20px;
+  font-size: 18px;
+  text-align: center;
+
+  // .btn removes the focus outline; keep one for keyboard users.
+  &:focus-visible {
+    outline: 3px solid $text-color-bright;
+  }
+}
+
+.bio-links {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 0;
+  }
+
+  img {
+    flex: none;
+    width: 112px;
+    height: 84px;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+
+  a:active .bio-link-title {
+    color: $text-color-bright;
+  }
+}
+
+.bio-link-title,
+.bio-link-note {
+  display: block;
+}
+
+.bio-link-title {
+  color: $white;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color .2s ease;
+}
+
+.bio-link-note {
+  margin-top: 3px;
+  color: rgba($white, .8);
+  font-size: 16px;
+}
+
+// Hover only where there is a real pointer, so taps don't leave stuck states.
+@media (hover: hover) {
+  .bio-social a:hover,
+  .bio-links a:hover .bio-link-title {
+    color: $text-color-bright;
+  }
+}
+
+// Tablet and up: a wide crop of the photo, so the banner grows but the face doesn't.
+@media (min-width: 600px) {
+  .bio-header {
+    max-width: 900px;
+    height: 440px;
+    margin: 0 auto;
+  }
+
+  .bio-portrait {
+    object-position: 45% 50%;
+  }
+
+  .bio-intro {
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
+
+    h1 {
+      font-size: 36px;
+    }
+
+    p {
+      font-size: 19px;
+    }
+  }
+}
